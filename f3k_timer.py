@@ -7,7 +7,7 @@ import logging
 logging.basicConfig(format='%(asctime)s.%(msecs)03d %(name)s %(levelname)s:%(message)s', datefmt='%m/%d/%Y %H:%M:%S', level=logging.DEBUG, filename='f3k_timer.log')
 
 logger = logging.getLogger(__name__)
-pygame.mixer.init(frequency=44100, size=-16, channels=1)
+pygame.mixer.init(frequency=22050, size=-16, channels=1, buffer=1024)
 
 from f3k_cl_event_engine import EventEngine, Clock
 
