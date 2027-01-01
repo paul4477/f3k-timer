@@ -53,6 +53,8 @@ class ESPNow(PluginBase):
             return 'ST'
         if isinstance(section, f3k_cl_competition.AnnounceSection):
             return 'AN'
+        if isinstance(section, f3k_cl_competition.ShowTimeSection):
+            return 'TD'
         if isinstance(section, f3k_cl_competition.GapSection):
             return 'WA'
         return section.get_serial_code()
@@ -69,7 +71,14 @@ class ESPNow(PluginBase):
         sl  section length (s)
         r/g/f  round number / group letter / flight number
         tn  task name without prefix
+
+        Time-of-day mode (event not running; sc == 'TD') is not a countdown:
+        it sends only sc and hm (current local time as "HH:MM"), and
+        receivers should display hm directly.
         """
+        if isinstance(state.section, f3k_cl_competition.ShowTimeSection):
+            return {'sc': 'TD', 'hm': time.strftime('%H:%M', time.localtime())}
+
         if running is None:
             running = bool(state.player.started)
         section = state.section
