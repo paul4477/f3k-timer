@@ -55,6 +55,7 @@ class PluginBase():
         self.events.on(f"{self.__class__.__name__}.newSection")(self.onNewSection)
         self.events.on(f"{self.__class__.__name__}.newGroup")(self.onNewGroup)
         self.events.on(f"{self.__class__.__name__}.newRound")(self.onNewRound)
+        self.events.on(f"{self.__class__.__name__}.pause")(self.onPause)
 
     def make_backoff(self, initial_delay=1, max_delay=600) -> BackoffManager:
         """Create a BackoffManager for retryable operations in this plugin."""
@@ -92,6 +93,9 @@ class PluginBase():
         pass
     async def onNewRound(self, state):
         #if self.enabled():
-        pass               
+        pass
+    async def onPause(self, state):
+        """Called when the player is paused (tick/second events stop while paused)."""
+        pass
    
 

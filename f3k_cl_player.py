@@ -277,7 +277,10 @@ class Player:
         self.init_pre_comp()
 
     async def pause(self):
-        if self.started: self.started = False
+        if self.started:
+            self.started = False
+            for consumer in self.eventConsumers:
+                self.events.trigger(f"{consumer.__class__.__name__}.pause", self.state)
         else: 
             self.started = True
             self.state.resume()
